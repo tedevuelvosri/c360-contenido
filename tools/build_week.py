@@ -48,23 +48,32 @@ def foot(right="DESLIZA →", light=False):
 def card(n,t,d,extra=""): return f'<div class="card" {extra}><div class="n">{n}</div><div><h3>{t}</h3><p>{d}</p></div></div>'
 CTA = "Envíanos tu RUC por mensaje directo"
 
-# ---------------- POSTS (1080x1350) · SEMANA 10 (9-dic) ----------------
-# El carrusel del lunes 14-dic reutiliza semana-2026-11-25/w8b_* (presupuesto 2027)
+# ---------------- POSTS (1080x1350) · SEMANA 11 (16-dic) ----------------
+# Reel 16-dic reutiliza semana-2026-12-02/r8.mp4 (falló el 2-dic por desconexión de Instagram)
+# Carrusel 21-dic reutiliza semana-2026-11-18/w7b_* (fiscalización: 4 preguntas)
 P = {}
 
 # ---------------- STORIES (1080x1920) ----------------
 S = {}
-S["w10s1"] = f"""<div class="s navy glow" style="justify-content:center;gap:40px;padding-bottom:360px">
-<div class="tag">Recordatorio · Nómina</div>
-<h2 style="font-size:72px">Décimo tercer sueldo: <span class="hl">se paga hasta el jueves 24 de diciembre</span></h2>
-<div class="card" style="background:rgba(255,255,255,.06);border-color:rgba(95,224,224,.35)"><div class="n">01</div><div><h3 style="color:#FDFEFF">Período</h3><p style="color:#C9D2E0">Del 1 de diciembre de 2025 al 30 de noviembre de 2026.</p></div></div>
-<div class="card" style="background:rgba(255,255,255,.06);border-color:rgba(95,224,224,.35)"><div class="n">02</div><div><h3 style="color:#FDFEFF">Cálculo</h3><p style="color:#C9D2E0">La doceava parte de lo percibido en ese período.</p></div></div>
-<div class="card" style="background:rgba(255,255,255,.06);border-color:rgba(95,224,224,.35)"><div class="n">03</div><div><h3 style="color:#FDFEFF">Mensualizado</h3><p style="color:#C9D2E0">Si el trabajador lo pidió así, ya se le pagó cada mes en el rol.</p></div></div>
+def due(d,date,note=""):
+    n = f'<p style="font-size:26px;color:#8A8D91;margin-top:6px">{note}</p>' if note else ""
+    return (f'<div style="background:#FDFEFF;border-radius:26px;padding:24px 36px;display:flex;justify-content:space-between;align-items:center">'
+            f'<div><span style="font-size:32px;color:#5a5f68">Dígito <b class="mono" style="color:#0B1F6E;font-size:52px">{d}</b></span>{n}</div>'
+            f'<span class="mono" style="font-size:46px;color:#2E8FD1;white-space:nowrap;margin-left:20px">{date}</span></div>')
+S["w11s1"] = f"""<div class="s navy glow" style="justify-content:center;gap:22px;padding-bottom:360px">
+<div class="tag">Calendario SRI · Diciembre</div>
+<h2 style="font-size:64px">IVA y retenciones de noviembre: <span class="hl">dígitos 6 al 0</span></h2>
+{due("6","lun 21 dic","El 20 cae domingo: pasa al lunes")}
+{due("7","mar 22 dic")}
+{due("8","jue 24 dic")}
+{due("9","lun 28 dic","El 26 cae sábado: pasa al lunes")}
+{due("0","lun 28 dic")}
+<p class="lead" style="font-size:30px">Noveno dígito del RUC. El 25 de diciembre es feriado: no lo dejes para el último día.</p>
 {foot("")}</div>"""
-S["w10s2"] = f"""<div class="s light" style="justify-content:center;gap:50px">
+S["w11s2"] = f"""<div class="s light" style="justify-content:center;gap:50px">
 <div class="tag">Pregunta para gerentes</div>
-<h2 style="font-size:76px">¿Tu empresa ya tiene <span class="hl">presupuesto 2027?</span></h2>
-<p class="lead">El lunes: las 4 decisiones que conviene tomar antes de enero.</p>
+<h2 style="font-size:76px">Si el SRI te pidiera hoy el sustento de tus gastos, <span class="hl">¿cuánto tardarías en entregarlo?</span></h2>
+<p class="lead">El lunes: 4 preguntas que tu contabilidad debe poder responder antes de una fiscalización.</p>
 <div class="cta" style="background:#0B1F6E;color:#FDFEFF">Míralo el lunes en el perfil</div>
 {foot("", light=True)}</div>"""
 
