@@ -48,9 +48,9 @@ def foot(right="DESLIZA →", light=False):
 def card(n,t,d,extra=""): return f'<div class="card" {extra}><div class="n">{n}</div><div><h3>{t}</h3><p>{d}</p></div></div>'
 CTA = "Envíanos tu RUC por mensaje directo"
 
-# ---------------- POSTS (1080x1350) · SEMANA 11 (16-dic) ----------------
-# Reel 16-dic reutiliza semana-2026-12-02/r8.mp4 (falló el 2-dic por desconexión de Instagram)
-# Carrusel 21-dic reutiliza semana-2026-11-18/w7b_* (fiscalización: 4 preguntas)
+# ---------------- POSTS (1080x1350) · SEMANA 12 (23-dic) ----------------
+# Reel 23-dic reutiliza semana-2026-11-25/r7.mp4 (inventario; falló el 25-nov por desconexión de Instagram)
+# Carrusel 28-dic reutiliza semana-2026-11-18/w7a_* (cuentas por cobrar viejas; nunca publicado)
 P = {}
 
 # ---------------- STORIES (1080x1920) ----------------
@@ -60,20 +60,20 @@ def due(d,date,note=""):
     return (f'<div style="background:#FDFEFF;border-radius:26px;padding:24px 36px;display:flex;justify-content:space-between;align-items:center">'
             f'<div><span style="font-size:32px;color:#5a5f68">Dígito <b class="mono" style="color:#0B1F6E;font-size:52px">{d}</b></span>{n}</div>'
             f'<span class="mono" style="font-size:46px;color:#2E8FD1;white-space:nowrap;margin-left:20px">{date}</span></div>')
-S["w11s1"] = f"""<div class="s navy glow" style="justify-content:center;gap:22px;padding-bottom:360px">
-<div class="tag">Calendario SRI · Diciembre</div>
-<h2 style="font-size:64px">IVA y retenciones de noviembre: <span class="hl">dígitos 6 al 0</span></h2>
-{due("6","lun 21 dic","El 20 cae domingo: pasa al lunes")}
-{due("7","mar 22 dic")}
-{due("8","jue 24 dic")}
+S["w12s1"] = f"""<div class="s navy glow" style="justify-content:center;gap:24px;padding-bottom:360px">
+<div class="tag">Hoy, 24 de diciembre</div>
+<h2 style="font-size:66px">Último día para pagar el <span class="hl">décimo tercer sueldo</span></h2>
+<p class="lead" style="font-size:32px">A quienes lo acumulan: la doceava parte de lo percibido del 1 de diciembre de 2025 al 30 de noviembre de 2026.</p>
+<div class="tag" style="margin-top:26px">Calendario SRI · IVA y retenciones</div>
+{due("8","hoy, jue 24")}
 {due("9","lun 28 dic","El 26 cae sábado: pasa al lunes")}
 {due("0","lun 28 dic")}
-<p class="lead" style="font-size:30px">Noveno dígito del RUC. El 25 de diciembre es feriado: no lo dejes para el último día.</p>
+<p class="lead" style="font-size:30px">Noveno dígito del RUC. El 25 es feriado: no lo dejes para el último día.</p>
 {foot("")}</div>"""
-S["w11s2"] = f"""<div class="s light" style="justify-content:center;gap:50px">
+S["w12s2"] = f"""<div class="s light" style="justify-content:center;gap:50px">
 <div class="tag">Pregunta para gerentes</div>
-<h2 style="font-size:76px">Si el SRI te pidiera hoy el sustento de tus gastos, <span class="hl">¿cuánto tardarías en entregarlo?</span></h2>
-<p class="lead">El lunes: 4 preguntas que tu contabilidad debe poder responder antes de una fiscalización.</p>
+<h2 style="font-size:76px">¿Tienes clientes que te deben <span class="hl">desde hace más de un año?</span></h2>
+<p class="lead">El lunes: lo que la ley permite provisionar de tu cartera antes del 31 de diciembre.</p>
 <div class="cta" style="background:#0B1F6E;color:#FDFEFF">Míralo el lunes en el perfil</div>
 {foot("", light=True)}</div>"""
 
