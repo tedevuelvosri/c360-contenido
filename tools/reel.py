@@ -8,12 +8,12 @@ FPS=30; DUR=24
 # scenes: (start,end,html)
 def sc(a,b,html): return f'<div class="scene" style="--a:{a}s;--d:{b-a}s">{html}</div>'
 SC = [
- sc(0,4.2,'<div class="tag">Facturación electrónica</div><h1 style="font-size:84px">¿Tus facturas electrónicas llevan <span class="hl">el RUC de tu proveedor de facturación?</span></h1>'),
- sc(4.2,8.4,'<div class="num">01</div><h2 style="font-size:72px">Si facturas con un sistema o servicio de un proveedor, <span class="hl">es obligatorio</span></h2><p class="lead">Resolución NAC-DGERCGC26-00000027 del SRI, publicada en el Registro Oficial el 28 de julio de 2026.</p>'),
- sc(8.4,12.6,'<div class="num">02</div><h2 style="font-size:72px">Va en la <span class="hl">información adicional</span> de cada comprobante</h2><p class="lead">El RUC del proveedor del sistema o servicio con el que facturas.</p>'),
- sc(12.6,16.6,'<div class="num">03</div><h2 style="font-size:72px">El plazo para implementarlo <span class="hl">ya venció</span></h2><p class="lead">La resolución dio 60 días desde su publicación: hasta septiembre de 2026.</p>'),
- sc(16.6,19.8,'<h2 style="font-size:76px">Abre una factura que emitiste hoy. <span class="hl">¿Aparece el RUC?</span></h2><p class="lead">Si no, habla con tu proveedor. El SRI publica el listado de proveedores registrados.</p>'),
- sc(19.8,24,f'<img src="{A}/sym_white.png" style="width:200px"><div class="tag">Diagnóstico preventivo</div><h2 style="font-size:80px">Revisamos tus obligaciones en <span class="hl">24 horas.</span></h2><p class="lead">Solo con tu RUC. Sin claves. Sin costo.</p><div class="cta">Envíanos tu RUC por mensaje directo</div>'),
+ sc(0,4.2,'<div class="tag">Nómina · Enero 2027</div><h1 style="font-size:84px">Enero también es mes de <span class="hl">obligaciones por tus empleados</span></h1>'),
+ sc(4.2,8.6,'<div class="num">01</div><h2 style="font-size:72px">Entrega a cada trabajador su <span class="hl">certificado de retenciones</span></h2><p class="lead">Ingresos e impuesto retenido de 2026. El Reglamento a la LRTI pide entregarlo durante enero.</p>'),
+ sc(8.6,13.2,'<div class="num">02</div><h2 style="font-size:72px">Presenta el <span class="hl">Anexo RDEP</span> desde el 21 de enero</h2><p class="lead">Según el noveno dígito del RUC (Res. NAC-DGERCGC24-00000037). Va aunque no hayas retenido nada.</p>'),
+ sc(13.2,17.2,'<div class="num">03</div><h2 style="font-size:72px">Registra el <span class="hl">décimo tercer sueldo</span> que pagaste</h2><p class="lead">Pagarlo no basta: el registro va en el sistema del Ministerio del Trabajo, según tu calendario.</p>'),
+ sc(17.2,20.2,'<h2 style="font-size:76px">Si tu nómina no cuadra con tus retenciones, <span class="hl">el anexo lo muestra.</span></h2><p class="lead">Revísalo antes de presentarlo.</p>'),
+ sc(20.2,24,f'<img src="{A}/sym_white.png" style="width:200px"><div class="tag">Diagnóstico preventivo</div><h2 style="font-size:80px">Revisamos tus obligaciones en <span class="hl">24 horas.</span></h2><p class="lead">Solo con tu RUC. Sin claves. Sin costo.</p><div class="cta">Envíanos tu RUC por mensaje directo</div>'),
 ]
 EXTRA = """
 .scene{position:absolute;inset:0;padding:300px 80px 340px;display:flex;flex-direction:column;justify-content:center;gap:48px;opacity:0;z-index:1;
@@ -47,6 +47,6 @@ async def main():
         await b.close()
     subprocess.run(["ffmpeg","-y","-loglevel","error","-framerate",str(FPS),"-i",str(out/"f%04d.png"),
       "-f","lavfi","-i","anullsrc=r=44100:cl=stereo","-shortest","-c:v","libx264","-pix_fmt","yuv420p","-crf","20",
-      "-c:a","aac","-movflags","+faststart",str(ROOT/"out"/"r9.mp4")],check=True)
-    subprocess.run(["ffmpeg","-y","-loglevel","error","-ss","3.5","-i",str(ROOT/"out"/"r9.mp4"),"-frames:v","1",str(ROOT/"out"/"r9_cover.jpg")])
+      "-c:a","aac","-movflags","+faststart",str(ROOT/"out"/"r10.mp4")],check=True)
+    subprocess.run(["ffmpeg","-y","-loglevel","error","-ss","3.5","-i",str(ROOT/"out"/"r10.mp4"),"-frames:v","1",str(ROOT/"out"/"r10_cover.jpg")])
 asyncio.run(main())
