@@ -8,11 +8,11 @@ FPS=30; DUR=24
 # scenes: (start,end,html)
 def sc(a,b,html): return f'<div class="scene" style="--a:{a}s;--d:{b-a}s">{html}</div>'
 SC = [
- sc(0,4.2,'<div class="tag">Nómina · Enero 2027</div><h1 style="font-size:84px">Enero también es mes de <span class="hl">obligaciones por tus empleados</span></h1>'),
- sc(4.2,8.6,'<div class="num">01</div><h2 style="font-size:72px">Entrega a cada trabajador su <span class="hl">certificado de retenciones</span></h2><p class="lead">Ingresos e impuesto retenido de 2026. El Reglamento a la LRTI pide entregarlo durante enero.</p>'),
- sc(8.6,13.2,'<div class="num">02</div><h2 style="font-size:72px">Presenta el <span class="hl">Anexo RDEP</span> desde el 21 de enero</h2><p class="lead">Según el noveno dígito del RUC (Res. NAC-DGERCGC24-00000037). Va aunque no hayas retenido nada.</p>'),
- sc(13.2,17.2,'<div class="num">03</div><h2 style="font-size:72px">Registra el <span class="hl">décimo tercer sueldo</span> que pagaste</h2><p class="lead">Pagarlo no basta: el registro va en el sistema del Ministerio del Trabajo, según tu calendario.</p>'),
- sc(17.2,20.2,'<h2 style="font-size:76px">Si tu nómina no cuadra con tus retenciones, <span class="hl">el anexo lo muestra.</span></h2><p class="lead">Revísalo antes de presentarlo.</p>'),
+ sc(0,4.2,'<div class="tag">Nómina · Enero 2027</div><h1 style="font-size:84px">Décimos: ¿mensualizados o <span class="hl">acumulados?</span></h1><p class="lead">Tus trabajadores deciden hasta el 15 de enero.</p>'),
+ sc(4.2,8.8,'<div class="num">01</div><h2 style="font-size:72px">Hasta el <span class="hl">viernes 15 de enero de 2027</span></h2><p class="lead">El trabajador comunica por escrito a su empleador cómo quiere recibir el décimo tercero y el décimo cuarto.</p>'),
+ sc(8.8,13.2,'<div class="num">02</div><h2 style="font-size:72px">Si no pide nada, <span class="hl">sigue como estaba</span></h2><p class="lead">Se mantiene la modalidad de pago que ya tenía. Quien ya acumula no necesita una nueva solicitud.</p>'),
+ sc(13.2,17.2,'<div class="num">03</div><h2 style="font-size:72px">Nuevos ingresos: <span class="hl">15 días</span></h2><p class="lead">Quien empieza a trabajar tiene 15 días desde el inicio de sus actividades para elegir.</p>'),
+ sc(17.2,20.2,'<h2 style="font-size:72px">Para tu empresa, cada solicitud <span class="hl">cambia el rol y el flujo de caja.</span></h2><p class="lead">Archívalas firmadas y provisiona lo acumulado.</p>'),
  sc(20.2,24,f'<img src="{A}/sym_white.png" style="width:200px"><div class="tag">Diagnóstico preventivo</div><h2 style="font-size:80px">Revisamos tus obligaciones en <span class="hl">24 horas.</span></h2><p class="lead">Solo con tu RUC. Sin claves. Sin costo.</p><div class="cta">Envíanos tu RUC por mensaje directo</div>'),
 ]
 EXTRA = """
@@ -47,6 +47,6 @@ async def main():
         await b.close()
     subprocess.run(["ffmpeg","-y","-loglevel","error","-framerate",str(FPS),"-i",str(out/"f%04d.png"),
       "-f","lavfi","-i","anullsrc=r=44100:cl=stereo","-shortest","-c:v","libx264","-pix_fmt","yuv420p","-crf","20",
-      "-c:a","aac","-movflags","+faststart",str(ROOT/"out"/"r10.mp4")],check=True)
-    subprocess.run(["ffmpeg","-y","-loglevel","error","-ss","3.5","-i",str(ROOT/"out"/"r10.mp4"),"-frames:v","1",str(ROOT/"out"/"r10_cover.jpg")])
+      "-c:a","aac","-movflags","+faststart",str(ROOT/"out"/"r11.mp4")],check=True)
+    subprocess.run(["ffmpeg","-y","-loglevel","error","-ss","3.5","-i",str(ROOT/"out"/"r11.mp4"),"-frames:v","1",str(ROOT/"out"/"r11_cover.jpg")])
 asyncio.run(main())
